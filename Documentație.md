@@ -1,13 +1,13 @@
 # UDP
 
-UDP este un protocol de comunicație pentru calculatoare ce aparține nivelului 4-Transport al modelului OSI.
+UDP este un protocol de comunicație pentru calculatoare ce aparține nivelului **4-Transport** al modelului OSI.
 
 _Modelul OSI_ este un standard (framework) care definește modul de comunicare al echipamentelor dintr-o rețea. El este impărțit în 7 nivele, independent unul față de celălalt:
 
 ![](https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/OSI_Model_v1.svg/langro-660px-OSI_Model_v1.svg.png)
 
 
-Nivelul 4 este despre protocolul TCP & UDP. Aceste protocoale aduc porturile care ne ajuta prin conectarea aplicatiilor de retea (HTTP, DNS, DHCP, etc.).
+Nivelul 4 este despre protocolul TCP & UDP. Aceste protocoale aduc porturile care ne ajuta prin conectarea aplicațiilor de retea (HTTP, DNS, DHCP, etc.).
 
 ![](https://sergeyzhuk.me/assets/images/posts/reactphp/tcpvsudp.jpg)
 
@@ -20,13 +20,13 @@ Practic, UDP este un protocol ce nu oferă siguranța sosirii datelor la destina
 
 UDP dispune, totuși, în formatul datagramelor, de sume de control pentru verificarea integrității datelor sau de informații privind numărul portului pentru adresarea diferitelor funcții la sursa/destinație confirmare); totodată nu dispune nici de mecanisme de verificare a ordinii de sosire a datagramelor sau a datagramelor duplicate. 
  
-Caracteristicile de baza ale UDP îl fac util pentru diferite aplicații.
-* orientat către tranzacții - util în aplicații simple de tip întrebare-răspuns cum ar fi DNS.
-* este simplu foarte util în aplicații de configurări, precum DHCP sau TFTP (Trivial FTP).
-* lipsa întârzierilor de retransmisie îl pretează pentru aplicații în timp real ca VoIP, jocuri online.
-* lucrează excelent în medii de comunicații unidirecționale precum furnizarea de informații broadcast, în servicii de descoperire (discovery services), sau în partajarea de informații către alte noduri (RIP).
+Caracteristicile de baza ale UDP îl fac util pentru diferite aplicații:
+* orientat către tranzacții - util în aplicații simple de tip întrebare-răspuns cum ar fi DNS(_Domain Name System_);
+* este simplu foarte util în aplicații de configurări, precum DHCP (_Dynamic Host Configuration Protocol_) sau TFTP (Trivial FTP- _File Transfer Protocol_);
+* lipsa întârzierilor de retransmisie îl pretează pentru aplicații în timp real ca VoIP, jocuri online;
+* lucrează excelent în medii de comunicații unidirecționale precum furnizarea de informații broadcast, în servicii de descoperire (discovery services), sau în partajarea de informații către alte noduri (RIP-_Routing Information Protocol_).
 
-Antetul UDP este alcătuit din 4 câmpuri fiecare având lungimea de 2 octeți (64 octeți).
+Antetul UDP este alcătuit din 4 câmpuri fiecare având lungimea de 2 octeți (64 octeți):
 
 ![](http://ctptc-airinei.ro/catinfo/iacSimo/assets/images/Fig_2-3.jpg)
 

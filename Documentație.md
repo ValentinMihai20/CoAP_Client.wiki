@@ -1,3 +1,15 @@
+# CoAP
+
+Constrained Application Protocol(CoAP) este un protocol de transfer pentru utilizare cu noduri și rețele constrânse(rețele cu consum redus de energie dar cu pierderi) în IoT(Internet of Things). Protocolul este conceput pentru aplicații de tipul mașină la mașină(M2M).
+
+Precum HTTP, CoAP este bazat pe modelul REST(Representational state transfer), și este conceput pentru a putea interfața cu ușurință cu HTTP pentru integrarea Web și pentru a putea integra orice format de dată folosit de către utilizator(XML, JSON).
+CoAP a fost creat pentru a cheltui un număr mic de resurse, folosind UDP(User Datagram Protocol) pe IP.
+
+Interacțiunile M2M sunt în general într-o implementare CoAP atât pentru client cât și pentru server. O cerere CoAP este trimisă de client pentru a cere o acțiune pe o resursă pe un server, iar apoi serverul trimite un răspuns cu un cod de răspuns.
+
+
+
+
 # UDP
 
 UDP este un protocol de comunicație pentru calculatoare ce aparține nivelului **4-Transport** al modelului OSI.

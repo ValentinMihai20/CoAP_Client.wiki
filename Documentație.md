@@ -15,6 +15,9 @@ Cu CoAP, un nod client poate comanda un alt nod trimițând un pachet CoAP. Serv
 
 ## Formatul mesajului
 
+Cel mai mic mesaj CoAP are o lungime de 4 bytes, fără Token, Options și Payload. CoAP folosește 2 tipuri de mesaje, cereri și răspunsuri, folosind un format binar simplu numit base header.
+CoAP este implicit legat la UDP si optional la DTLS(Data Transport Layer Security), oferind un nivel de securitate ridicat la nivelul comunicațiilor.
+
 
 ![](https://scontent.fclj1-2.fna.fbcdn.net/v/t1.15752-9/252671970_649348426437423_8844657111022997449_n.jpg?_nc_cat=103&ccb=1-5&_nc_sid=ae9488&_nc_eui2=AeEvzYEh54gd_Vrr-fAaYDgGVkk7LnHHgx1WSTsucceDHWMn-VZjD29q8uNcdHAQcX8n39oxfA7mBgnCzvEQoN1c&_nc_ohc=Rq_a61uQdhgAX9itwD5&_nc_ht=scontent.fclj1-2.fna&oh=18bba363a260afad2a61b0d34a33c2e7&oe=61A8A510)
 

@@ -49,5 +49,10 @@ Antetul UDP este alcătuit din 4 câmpuri fiecare având lungimea de 2 octeți (
 * _Date_ – datele protocolului nivelului superior.
 
 
+#Bibliografie
+
+https://en.wikipedia.org/wiki/Constrained_Application_Protocol
+
+https://coap.technology
 
 

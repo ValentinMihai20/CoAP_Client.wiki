@@ -7,6 +7,9 @@ CoAP a fost creat pentru a cheltui un număr mic de resurse, folosind UDP(User D
 
 Interacțiunile M2M sunt în general într-o implementare CoAP atât pentru client cât și pentru server. O cerere CoAP este trimisă de client pentru a cere o acțiune pe o resursă pe un server, iar apoi serverul trimite un răspuns cu un cod de răspuns.
 
+Cu CoAP, un nod client poate comanda un alt nod trimițând un pachet CoAP. Serverul CoAP îl va interpreta, va extrage partea utilă și va decide ce să facă în funcție de logica sa. Nu este neapărat ca serverul să confirme cererea.
+
+![](https://www.pickdata.net/sites/default/files/coap_diagrama_example.png)
 
 
 
@@ -38,6 +41,8 @@ Practic, UDP este un protocol ce nu oferă siguranța sosirii datelor la destina
 https://en.wikipedia.org/wiki/Constrained_Application_Protocol
 
 https://coap.technology
+
+https://www.pickdata.net/news/mqtt-vs-coap-best-iot-protocol
 
 https://ramonnastase.ro/blog/ce-este-modelul-osi-cu-7-nivele/
 

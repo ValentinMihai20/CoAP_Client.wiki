@@ -55,4 +55,14 @@ https://en.wikipedia.org/wiki/Constrained_Application_Protocol
 
 https://coap.technology
 
+https://ramonnastase.ro/blog/ce-este-modelul-osi-cu-7-nivele/
+
+https://ro.wikipedia.org/wiki/User_Datagram_Protocol
+
+https://ramonnastase.ro/blog/ce-este-udp/
+
+https://ro.wikipedia.org/wiki/User_Datagram_Protocol
+
+http://ctptc-airinei.ro/catinfo/iacSimo/html/udp.html
+
 

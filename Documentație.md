@@ -30,23 +30,7 @@ Nivelul 4 este despre protocolul TCP & UDP. Aceste protocoale aduc porturile car
 
 Practic, UDP este un protocol ce nu oferă siguranța sosirii datelor la destinație (nu dispune de mecanisme de confirmare); totodată nu dispune nici de mecanisme de verificare a ordinii de sosire a datagramelor sau a datagramelor duplicate. 
 
-UDP dispune, totuși, în formatul datagramelor, de sume de control pentru verificarea integrității datelor sau de informații privind numărul portului pentru adresarea diferitelor funcții la sursa/destinație confirmare); totodată nu dispune nici de mecanisme de verificare a ordinii de sosire a datagramelor sau a datagramelor duplicate. 
- 
-Caracteristicile de baza ale UDP îl fac util pentru diferite aplicații:
-* orientat către tranzacții - util în aplicații simple de tip întrebare-răspuns cum ar fi DNS(_Domain Name System_);
-* este simplu foarte util în aplicații de configurări, precum DHCP (_Dynamic Host Configuration Protocol_) sau TFTP (Trivial FTP- _File Transfer Protocol_);
-* lipsa întârzierilor de retransmisie îl pretează pentru aplicații în timp real ca VoIP, jocuri online;
-* lucrează excelent în medii de comunicații unidirecționale precum furnizarea de informații broadcast, în servicii de descoperire (discovery services), sau în partajarea de informații către alte noduri (RIP-_Routing Information Protocol_).
 
-Antetul UDP este alcătuit din 4 câmpuri fiecare având lungimea de 2 octeți (64 octeți):
-
-![](http://ctptc-airinei.ro/catinfo/iacSimo/assets/images/Fig_2-3.jpg)
-
-* _Portul sursă_ – numărul de port al celui care face apelul;
-* _Portul destinație_ – numărul portului apelat;
-* _Lungime_ – lungimea antetului și a datelor UDP;
-* _Suma de verificare_ – suma câmpurilor de antet şi date, calculată pentru verificare;
-* _Date_ – datele protocolului nivelului superior.
 
 
 # Bibliografie
@@ -60,9 +44,3 @@ https://ramonnastase.ro/blog/ce-este-modelul-osi-cu-7-nivele/
 https://ro.wikipedia.org/wiki/User_Datagram_Protocol
 
 https://ramonnastase.ro/blog/ce-este-udp/
-
-https://ro.wikipedia.org/wiki/User_Datagram_Protocol
-
-http://ctptc-airinei.ro/catinfo/iacSimo/html/udp.html
-
-

@@ -23,19 +23,26 @@ CoAP este implicit legat la UDP si optional la DTLS(Data Transport Layer Securit
 
 
 * **VER** = Versiunea _(2 biți)_ - indică versiunea CoAP;
-* **Type** _(2 biți)_ - descrie tipul de mesaj al datagramei în contextul cele două tipuri de mesaje:
-      * _Cerere_
-            * 0 : Confirmabil – se așteaptă un mesaj de confirmare corespunzător;
-            * 1 : Non-Confirmabil – nu așteaptă mesaj de confirmare;
-      * _Răspuns_
-            * 2 : Confirmare – un  răspuns care confirmă un mesaj confirmabil;
-            * 3 : Resetare - indică faptul că s-a primit un mesaj, dar care nu a putut fi procesat;
+* **Type** _(2 biți)_ - descrie tipul de mesaj al datagramei în contextul cele două tipuri de mesaje: 
+
+_Cerere_:
+
+0 : Confirmabil – se așteaptă un mesaj de confirmare corespunzător;
+
+1 : Non-Confirmabil – nu așteaptă mesaj de confirmare;
+
+_Răspuns_:
+
+2 : Confirmare – un  răspuns care confirmă un mesaj confirmabil;
+
+3 : Resetare - indică faptul că s-a primit un mesaj, dar care nu a putut fi procesat;
+
 * **Token Length** = Lungime Token _(4 biți)_ – lungimea câmpului Token, ce poate avea între 0 și 8 octeți;
-* **Request/Response Code** = Cod Cerere/Raspuns  (8 biți) :
-      * Cei mai semnificativi 3 biți formează un număr cunoscut sub numele de clasă 
-      * Cei mai puțin semnificativi 5 biți comunică mai multe detalii despre Cerere sau Răspuns 
+* **Request/Response Code** = Cod Cerere/Raspuns  _(8 biți)_ - cei mai semnificativi 3 biți formează un număr cunoscut sub numele de clasă, iar cei mai puțin semnificativi 5 biți comunică mai multe detalii despre Cerere sau Răspuns 
 * **Message ID** = ID de Mesaj _(16 biți)_ – este folosit pentru a detecta mesajele duplicate și pentru a potrivi mesajele de tip Confirmare/Resetare cu mesajele de tip Confirmabil/Non-Confirmabil;
+
 _Mesajele de răspuns vor avea același ID de mesaj cu cererea._
+
 * **Token** – este un câmp opțional a cărui lungime este indicată de câmpul Token Length și ale cărui valori sunt generate de client. 
 
 
@@ -77,3 +84,4 @@ https://ramonnastase.ro/blog/ce-este-modelul-osi-cu-7-nivele/
 https://ro.wikipedia.org/wiki/User_Datagram_Protocol
 
 https://ramonnastase.ro/blog/ce-este-udp/
+

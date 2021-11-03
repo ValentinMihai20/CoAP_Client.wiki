@@ -1,6 +1,6 @@
 # CoAP
 
-Constrained Application Protocol(CoAP) este un protocol de transfer pentru utilizare cu noduri și rețele constrânse(rețele cu consum redus de energie dar cu pierderi) în IoT(Internet of Things). Protocolul este conceput pentru aplicații de tipul mașină la mașină(M2M).
+**Constrained Application Protocol(CoAP)** este un protocol de transfer pentru utilizare cu noduri și rețele constrânse(rețele cu consum redus de energie dar cu pierderi) în IoT(Internet of Things). Protocolul este conceput pentru aplicații de tipul mașină la mașină(M2M).
 
 Precum HTTP, CoAP este bazat pe modelul REST(Representational state transfer), și este conceput pentru a putea interfața cu ușurință cu HTTP pentru integrarea Web și pentru a putea integra orice format de dată folosit de către utilizator(XML, JSON).
 CoAP a fost creat pentru a cheltui un număr mic de resurse, folosind UDP(User Datagram Protocol) pe IP.
@@ -9,7 +9,32 @@ Interacțiunile M2M sunt în general într-o implementare CoAP atât pentru clie
 
 Cu CoAP, un nod client poate comanda un alt nod trimițând un pachet CoAP. Serverul CoAP îl va interpreta, va extrage partea utilă și va decide ce să facă în funcție de logica sa. Nu este neapărat ca serverul să confirme cererea.
 
+
 ![](https://www.pickdata.net/sites/default/files/coap_diagrama_example.png)
+
+
+## Formatul mesajului
+
+
+![](https://scontent.fclj1-2.fna.fbcdn.net/v/t1.15752-9/252671970_649348426437423_8844657111022997449_n.jpg?_nc_cat=103&ccb=1-5&_nc_sid=ae9488&_nc_eui2=AeEvzYEh54gd_Vrr-fAaYDgGVkk7LnHHgx1WSTsucceDHWMn-VZjD29q8uNcdHAQcX8n39oxfA7mBgnCzvEQoN1c&_nc_ohc=Rq_a61uQdhgAX9itwD5&_nc_ht=scontent.fclj1-2.fna&oh=18bba363a260afad2a61b0d34a33c2e7&oe=61A8A510)
+
+
+* **VER** = Versiunea _(2 biți)_ - indică versiunea CoAP;
+* **Type** _(2 biți)_ - descrie tipul de mesaj al datagramei în contextul cele două tipuri de mesaje:
+      * _Cerere_
+            * 0 : Confirmabil – se așteaptă un mesaj de confirmare corespunzător;
+            * 1 : Non-Confirmabil – nu așteaptă mesaj de confirmare;
+      * _Răspuns_
+            * 2 : Confirmare – un  răspuns care confirmă un mesaj confirmabil;
+            * 3 : Resetare - indică faptul că s-a primit un mesaj, dar care nu a putut fi procesat;
+* **Token Length** = Lungime Token _(4 biți)_ – lungimea câmpului Token, ce poate avea între 0 și 8 octeți;
+* **Request/Response Code** = Cod Cerere/Raspuns  (8 biți) :
+      * Cei mai semnificativi 3 biți formează un număr cunoscut sub numele de clasă 
+      * Cei mai puțin semnificativi 5 biți comunică mai multe detalii despre Cerere sau Răspuns 
+* **Message ID** = ID de Mesaj _(16 biți)_ – este folosit pentru a detecta mesajele duplicate și pentru a potrivi mesajele de tip Confirmare/Resetare cu mesajele de tip Confirmabil/Non-Confirmabil;
+_Mesajele de răspuns vor avea același ID de mesaj cu cererea._
+* **Token** – este un câmp opțional a cărui lungime este indicată de câmpul Token Length și ale cărui valori sunt generate de client. 
+
 
 
 

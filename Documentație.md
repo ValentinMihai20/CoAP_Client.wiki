@@ -5,7 +5,7 @@
 Precum HTTP, CoAP este bazat pe modelul REST(Representational state transfer), și este conceput pentru a putea interfața cu ușurință cu HTTP pentru integrarea Web și pentru a putea integra orice format de dată folosit de către utilizator(XML, JSON).
 CoAP a fost creat pentru a cheltui un număr mic de resurse, folosind UDP(User Datagram Protocol) pe IP.
 
-Interacțiunile M2M sunt în general într-o implementare CoAP atât pentru client cât și pentru server. O cerere CoAP este trimisă de client pentru a cere o acțiune pe o resursă pe un server, iar apoi serverul trimite un răspuns cu un cod de răspuns.
+Interacțiunile M2M sunt în general într-o implementare CoAP atât pentru client cât și pentru server. O cerere CoAP este trimisă de client pentru a cere o acțiune pe o resursă de pe server, iar apoi serverul trimite un răspuns cu un cod de răspuns.
 
 Cu CoAP, un nod client poate comanda un alt nod trimițând un pachet CoAP. Serverul CoAP îl va interpreta, va extrage partea utilă și va decide ce să facă în funcție de logica sa. Nu este neapărat ca serverul să confirme cererea.
 

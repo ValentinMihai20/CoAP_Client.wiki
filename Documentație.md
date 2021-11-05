@@ -70,6 +70,21 @@ Practic, UDP este un protocol ce nu oferă siguranța sosirii datelor la destina
 
 
 
+# Implementare
+
+Limbajul de programare utilizat este Python 3, iar pentru accesul mai ușor in browserul de fișiere se va implementa o interfață grafică.
+Formatul mesajelor pentru cererile care vor ajunge la server va fi JSON.Aplicația va suporta mecanismul de comunicare atât cu, cât și fără comfirmare.
+Medotele proiectului au implementate un număr de coduri prestabilite:
+
+codul 0.00 - EMPTY(mesaj gol)
+codul 0.01 - GET 
+codul 0.02 - POST
+codul 0.08 - RENAME?
+
+
+
+
+
 
 # Bibliografie
 

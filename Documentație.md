@@ -43,7 +43,10 @@ _Răspuns_:
 
 _Mesajele de răspuns vor avea același ID de mesaj cu cererea._
 
-* **Token** – este un câmp opțional a cărui lungime este indicată de câmpul Token Length și ale cărui valori sunt generate de client. 
+* **Token** – este un câmp opțional a cărui lungime este indicată de câmpul Token Length și ale cărui valori sunt generate de client; 
+* **Options** - este un alt câmp opțional;
+* **Payload** - reprezită mesajul transmis. 
+
 
 
 
@@ -72,14 +75,15 @@ Practic, UDP este un protocol ce nu oferă siguranța sosirii datelor la destina
 
 # Implementare
 
-Limbajul de programare utilizat este Python 3, iar pentru accesul mai ușor in browserul de fișiere se va implementa o interfață grafică.
-Formatul mesajelor pentru cererile care vor ajunge la server va fi JSON.Aplicația va suporta mecanismul de comunicare atât cu, cât și fără comfirmare.
-Medotele proiectului au implementate un număr de coduri prestabilite:
+Limbajul de programare utilizat este _Python 3_, iar pentru accesul mai ușor în browserul de fișiere se va implementa o interfață grafică.
 
-codul 0.00 - EMPTY(mesaj gol)
-codul 0.01 - GET 
-codul 0.02 - POST
-codul 0.08 - RENAME?
+Formatul mesajelor pentru cererile care vor ajunge la server va fi _JSON_. Aplicația va suporta mecanismul de comunicare atât cu, cât și fără confirmare.
+
+Medotele proiectului au implementate un număr de coduri prestabilite:
+* codul **0.00** - EMPTY(mesaj gol)
+* codul **0.01** - GET 
+* codul **0.02** - POST
+* codul **0.08** - RENAME
 
 
 
@@ -99,4 +103,7 @@ https://ramonnastase.ro/blog/ce-este-modelul-osi-cu-7-nivele/
 https://ro.wikipedia.org/wiki/User_Datagram_Protocol
 
 https://ramonnastase.ro/blog/ce-este-udp/
+
+https://www.iana.org/assignments/core-parameters/core-parameters.xhtml
+
 

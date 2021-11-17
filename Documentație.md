@@ -86,6 +86,21 @@ Medotele proiectului au implementate un număr de coduri prestabilite:
 * codul **0.08** - RENAME
 
 
+JSON este un format text care este complet independent de limbaj dar folosește convenții care le sunt familiare programatorilor familiei de limbaje C, care include C, C++, C#, Java, JavaScript, Perl, Python, și multe altele. JSON folosește puține date în general, deci reducem costul și creștem viteza de analiză. Structura JSON este simplă și ușor de citit. Avem o mapare a timpului mai ușoară către obiecte de domeniu, indiferent cu ce limbaj de programare lucrăm. Aceste proprietăți fac din JSON un limbaj ideal pentru interschimbarea datelor.
+
+
+JSON este construit pe două structuri:
+o	colecție de perechi nume/valoare. În diverse limbaje aceasta este realizată ca un obiect, o înregistrare, o structură, un dicționar, o tabelă hash, o listă de chei, sau un tablou asociativ.
+o	listă ordonată de valori. În cele mai multe limbaje, aceasta este realizată ca un tablou, un vector, o listă, sau un șir.
+În JSON, acestea iau una dintre următoarele forme:
+o	Un obiect este o mulțime neordonată de perechi nume/valoare. Un obiect începe cu { acoladă deschisă și se termină cu } acoladă închisă. Fiecare nume este urmat de :două puncte și perechile nume/valoare sunt separate de ,virgulă.
+o	Un tablou este o colecție ordonată de valori. Un tablou începe cu [paranteză dreaptă deschisă și se termină cu ]paranteză dreaptă închisă. Valorile sunt separate cu ,virgulă.
+o	valoare poate fi un șir în ghilimele, sau un număr, sau true sau false sau null, sau un obiect sau un tablou. Aceste structuri pot fi imbricate.
+o	Un șir este o secvență de zero sau mai multe caractere Unicode, plasate între ghilimele, și folosind secvențe escape cu backslash . Un caracter este reprezentat ca un șir cu un singur caracter. Un șir seamănă foarte mult cu un șir din C sau Java.
+o	Un număr seamănă foarte mult cu un număr din C sau Java, cu excepția faptului că formatele octal și hexazecimal nu sunt folosite.
+
+
+
 
 
 
@@ -105,5 +120,9 @@ https://ro.wikipedia.org/wiki/User_Datagram_Protocol
 https://ramonnastase.ro/blog/ce-este-udp/
 
 https://www.iana.org/assignments/core-parameters/core-parameters.xhtml
+
+https://www.json.org/json-en.html
+
+https://www.lordlikely.com/cat-dezvoltare/19-instrumente-json-pentru-analizarea-formatarea/
 
 

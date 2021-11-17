@@ -71,33 +71,65 @@ Nivelul 4 este despre protocolul TCP & UDP. Aceste protocoale aduc porturile car
 
 Practic, UDP este un protocol ce nu oferă siguranța sosirii datelor la destinație (nu dispune de mecanisme de confirmare); totodată nu dispune nici de mecanisme de verificare a ordinii de sosire a datagramelor sau a datagramelor duplicate. 
 
+UDP dispune, totuși, în formatul datagramelor, de sume de control pentru verificarea integrității datelor sau de informații privind numărul portului pentru adresarea diferitelor funcții la sursa/destinație confirmare); totodată nu dispune nici de mecanisme de verificare a ordinii de sosire a datagramelor sau a datagramelor duplicate. 
+
+Caracteristicile de baza ale UDP îl fac util pentru diferite aplicații:
+* orientat către tranzacții - util în aplicații simple de tip întrebare-răspuns cum ar fi DNS(_Domain Name System_);
+* este simplu foarte util în aplicații de configurări, precum DHCP (_Dynamic Host Configuration Protocol_) sau TFTP (Trivial FTP- _File Transfer Protocol_);
+* lipsa întârzierilor de retransmisie îl pretează pentru aplicații în timp real ca VoIP, jocuri online;
+* lucrează excelent în medii de comunicații unidirecționale precum furnizarea de informații broadcast, în servicii de descoperire (discovery services), sau în partajarea de informații către alte noduri (RIP-_Routing Information Protocol_).
+
+Antetul UDP este alcătuit din 4 câmpuri fiecare având lungimea de 2 octeți (64 octeți):
+
+![](http://ctptc-airinei.ro/catinfo/iacSimo/assets/images/Fig_2-3.jpg)
+
+* _Portul sursă_ – numărul de port al celui care face apelul;
+* _Portul destinație_ – numărul portului apelat;
+* _Lungime_ – lungimea antetului și a datelor UDP;
+* _Suma de verificare_ – suma câmpurilor de antet şi date, calculată pentru verificare;
+* _Date_ – datele protocolului nivelului superior.
+
 
 
 # Implementare
 
-Limbajul de programare utilizat este _Python 3_, iar pentru accesul mai ușor în browserul de fișiere se va implementa o interfață grafică.
+Limbajul de programare pe care îl vom utiliza este Python 3.
 
-Formatul mesajelor pentru cererile care vor ajunge la server va fi _JSON_. Aplicația va suporta mecanismul de comunicare atât cu, cât și fără confirmare.
+Pentru accesul la stiva de comunicație vom folosi modulul _socket_.
+
+Pentru demonstrarea tuturor modurilor de funcționare, aplicația noastră va dispune de o interfață grafică realizata în _Tkinter_.
+
+Aplicația va suporta mecanismul de comunicare atât cu, cât și fără confirmare.
 
 Medotele proiectului au implementate un număr de coduri prestabilite:
-* codul **0.00** - EMPTY(mesaj gol)
-* codul **0.01** - GET 
-* codul **0.02** - POST
-* codul **0.08** - RENAME
+* codul **0.00** – _EMPTY_ – mesaj gol;
+* codul **0.01** - _GET_;
+* codul **0.02** - _POST_;
+* codul **0.08** – _RENAME_ – metoda propusă de noi.
 
+Formatul mesajelor pentru cererile care vor ajunge la server va fi _JSON_ (JavaScript Object Notation = un format de reprezentare și interschimb de date între aplicații informatice). 
 
-JSON este un format text care este complet independent de limbaj dar folosește convenții care le sunt familiare programatorilor familiei de limbaje C, care include C, C++, C#, Java, JavaScript, Perl, Python, și multe altele. JSON folosește puține date în general, deci reducem costul și creștem viteza de analiză. Structura JSON este simplă și ușor de citit. Avem o mapare a timpului mai ușoară către obiecte de domeniu, indiferent cu ce limbaj de programare lucrăm. Aceste proprietăți fac din JSON un limbaj ideal pentru interschimbarea datelor.
-
+## JSON
+JSON este un format text care este complet independent de limbaj dar folosește convenții care le sunt familiare programatorilor familiei de limbaje C, care include C, C++, C#, Java, JavaScript, Perl, Python, și multe altele. 
+JSON folosește puține date în general, deci reducem costul și creștem viteza de analiză. Structura JSON este simplă și ușor de citit. Avem o mapare a timpului mai ușoară către obiecte de domeniu, indiferent cu ce limbaj de programare lucrăm. Aceste proprietăți fac din JSON un limbaj ideal pentru interschimbarea datelor.
 
 JSON este construit pe două structuri:
-o	colecție de perechi nume/valoare. În diverse limbaje aceasta este realizată ca un obiect, o înregistrare, o structură, un dicționar, o tabelă hash, o listă de chei, sau un tablou asociativ.
-o	listă ordonată de valori. În cele mai multe limbaje, aceasta este realizată ca un tablou, un vector, o listă, sau un șir.
+
+* colecție de perechi nume/valoare. În diverse limbaje aceasta este realizată ca un _obiect_, o înregistrare, o structură, un dicționar, o tabelă hash, o listă de chei sau un tablou asociativ.
+
+* listă ordonată de valori. În cele mai multe limbaje, aceasta este realizată ca un _tablou_, un vector, o listă sau un șir.
+
 În JSON, acestea iau una dintre următoarele forme:
-o	Un obiect este o mulțime neordonată de perechi nume/valoare. Un obiect începe cu { acoladă deschisă și se termină cu } acoladă închisă. Fiecare nume este urmat de :două puncte și perechile nume/valoare sunt separate de ,virgulă.
-o	Un tablou este o colecție ordonată de valori. Un tablou începe cu [paranteză dreaptă deschisă și se termină cu ]paranteză dreaptă închisă. Valorile sunt separate cu ,virgulă.
-o	valoare poate fi un șir în ghilimele, sau un număr, sau true sau false sau null, sau un obiect sau un tablou. Aceste structuri pot fi imbricate.
-o	Un șir este o secvență de zero sau mai multe caractere Unicode, plasate între ghilimele, și folosind secvențe escape cu backslash . Un caracter este reprezentat ca un șir cu un singur caracter. Un șir seamănă foarte mult cu un șir din C sau Java.
-o	Un număr seamănă foarte mult cu un număr din C sau Java, cu excepția faptului că formatele octal și hexazecimal nu sunt folosite.
+
+* Un **obiect** este o mulțime neordonată de perechi nume/valoare. Un obiect începe cu **{** _acoladă deschisă_ și se termină cu **}** _acoladă închisă_. Fiecare nume este urmat de **:** _două puncte_ și perechile nume/valoare sunt separate de **,** _virgulă_.
+
+* Un **tablou** este o colecție ordonată de valori. Un tablou începe cu **[** _paranteză dreaptă deschisă_ și se termină cu **]** _paranteză dreaptă închisă_. Valorile sunt separate cu **,** _virgulă_.
+
+* O **valoare** poate fi un _șir_ în ghilimele, sau un _număr_, sau true sau false sau null, sau un _obiect_ sau un _tablou_. Aceste structuri pot fi imbricate.
+
+* Un **șir** este o secvență de zero sau mai multe caractere Unicode, plasate între _ghilimele_, și folosind secvențe escape cu backslash . Un caracter este reprezentat ca un șir cu un singur caracter. Un șir seamănă foarte mult cu un șir din C sau Java.
+
+* Un **număr** seamănă foarte mult cu un număr din C sau Java, cu excepția faptului că formatele octal și hexazecimal nu sunt folosite.
 
 
 
@@ -118,6 +150,8 @@ https://ramonnastase.ro/blog/ce-este-modelul-osi-cu-7-nivele/
 https://ro.wikipedia.org/wiki/User_Datagram_Protocol
 
 https://ramonnastase.ro/blog/ce-este-udp/
+
+http://ctptc-airinei.ro/catinfo/iacSimo/html/udp.html
 
 https://www.iana.org/assignments/core-parameters/core-parameters.xhtml
 

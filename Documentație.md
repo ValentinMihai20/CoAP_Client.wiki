@@ -1,4 +1,4 @@
-# CoAP
+# **_CoAP_**
 
 **Constrained Application Protocol(CoAP)** este un protocol de transfer pentru utilizare cu noduri și rețele constrânse(rețele cu consum redus de energie dar cu pierderi) în IoT(Internet of Things). Protocolul este conceput pentru aplicații de tipul mașină la mașină(M2M).
 
@@ -13,7 +13,7 @@ Cu CoAP, un nod client poate comanda un alt nod trimițând un pachet CoAP. Serv
 ![](https://www.pickdata.net/sites/default/files/coap_diagrama_example.png)
 
 
-## Formatul mesajului
+## _Formatul mesajului_
 
 Cel mai mic mesaj CoAP are o lungime de 4 bytes, fără Token, Options și Payload. CoAP folosește 2 tipuri de mesaje, cereri și răspunsuri, folosind un format binar simplu numit base header.
 CoAP este implicit legat la UDP si optional la DTLS(Data Transport Layer Security), oferind un nivel de securitate ridicat la nivelul comunicațiilor.
@@ -51,7 +51,7 @@ _Mesajele de răspuns vor avea același ID de mesaj cu cererea._
 
 
 
-# UDP
+# **_UDP_**
 
 UDP este un protocol de comunicație pentru calculatoare ce aparține nivelului **4-Transport** al modelului OSI.
 
@@ -91,9 +91,9 @@ Antetul UDP este alcătuit din 4 câmpuri fiecare având lungimea de 2 octeți (
 
 
 
-# Implementare
+# _Implementare_
 
-Limbajul de programare pe care îl vom utiliza este Python 3.
+Limbajul de programare pe care îl vom utiliza este _Python 3_ (PyCharm). 
 
 Pentru accesul la stiva de comunicație vom folosi modulul _socket_.
 
@@ -107,9 +107,16 @@ Medotele proiectului au implementate un număr de coduri prestabilite:
 * codul **0.02** - _POST_;
 * codul **0.08** – _RENAME_ – metoda propusă de noi.
 
+Aplicația va suporta următoarele operatii:
+
+* **ls** - listează fișierele din directorul curent;
+* **cwd** - returnează un șir care reprezintă directorul de lucru curent;
+* **newDir** - creează un director nou;
+* **newFile** - creează un fișier nou.
+
 Formatul mesajelor pentru cererile care vor ajunge la server va fi _JSON_ (JavaScript Object Notation = un format de reprezentare și interschimb de date între aplicații informatice). 
 
-## JSON
+## _JSON_
 JSON este un format text care este complet independent de limbaj dar folosește convenții care le sunt familiare programatorilor familiei de limbaje C, care include C, C++, C#, Java, JavaScript, Perl, Python, și multe altele. 
 JSON folosește puține date în general, deci reducem costul și creștem viteza de analiză. Structura JSON este simplă și ușor de citit. Avem o mapare a timpului mai ușoară către obiecte de domeniu, indiferent cu ce limbaj de programare lucrăm. Aceste proprietăți fac din JSON un limbaj ideal pentru interschimbarea datelor.
 
@@ -137,7 +144,7 @@ JSON este construit pe două structuri:
 
 
 
-# Bibliografie
+# **_Bibliografie_**
 
 https://en.wikipedia.org/wiki/Constrained_Application_Protocol
 

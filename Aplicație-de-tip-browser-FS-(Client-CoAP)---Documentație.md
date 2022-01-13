@@ -127,8 +127,8 @@ Aplicația va suporta următoarele operații:
 * **newFile** - creează un fișier **nou**;
 * **chdir** - schimbă locația lucrului cu fișierele;
 * **move** - mută fișiere sau directoare. 
-* **delete ** - șterge un fișier sau director **existent**;
-* **rename ** - redenumește un fișier sau director **existent**;
+* **delete** - șterge un fișier sau director **existent**;
+* **rename** - redenumește un fișier sau director **existent**;
 
 ![](https://scontent-otp1-1.xx.fbcdn.net/v/t1.15752-9/271490551_463095795323950_2343035095789354792_n.png?_nc_cat=108&ccb=1-5&_nc_sid=ae9488&_nc_eui2=AeGChsiU4vRsA8WEpAbFggloZ9e3dO8bUCln17d07xtQKQIYdm2sG3hvs5MU55jd5EtvE96ZNiCBYcJQt43dTUAH&_nc_ohc=jsgQsv_hqLsAX8yqpzc&_nc_ht=scontent-otp1-1.xx&oh=03_AVJ_DBg2t-Bt9V-t1K8yyZXahmp8T3TGTL2B8mQTyECleA&oe=62051120)
 

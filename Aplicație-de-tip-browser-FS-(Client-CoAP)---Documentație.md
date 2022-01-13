@@ -1,5 +1,7 @@
 # **_CoAP_**
 
+## _Introducere_
+
 **Constrained Application Protocol(CoAP)** este un protocol de transfer pentru utilizare cu noduri și rețele constrânse(rețele cu consum redus de energie dar cu pierderi) în IoT(Internet of Things). Protocolul este conceput pentru aplicații de tipul mașină la mașină(M2M).
 
 Precum HTTP, CoAP este bazat pe modelul REST(Representational state transfer), și este conceput pentru a putea interfața cu ușurință cu HTTP pentru integrarea Web și pentru a putea integra orice format de dată folosit de către utilizator(XML, JSON).
@@ -13,13 +15,21 @@ Cu CoAP, un nod client poate comanda un alt nod trimițând un pachet CoAP. Serv
 ![](https://www.pickdata.net/sites/default/files/coap_diagrama_example.png)
 
 
+## _Caracteristici_
+* Schimb asincron de mesaje
+* Foarte simplu pentru analize sintactice
+* Protocol web utilizat în M2M cu cerințe restricționate
+* Overhead scăzut și parsare simpla
+* Capabilități proxy și cache
+
+
 ## _Formatul mesajului_
 
 Cel mai mic mesaj CoAP are o lungime de 4 bytes, fără Token, Options și Payload. CoAP folosește 2 tipuri de mesaje, cereri și răspunsuri, folosind un format binar simplu numit base header.
 CoAP este implicit legat la UDP si optional la DTLS(Data Transport Layer Security), oferind un nivel de securitate ridicat la nivelul comunicațiilor.
 
 
-![](https://scontent.fclj1-2.fna.fbcdn.net/v/t1.15752-9/252671970_649348426437423_8844657111022997449_n.jpg?_nc_cat=103&ccb=1-5&_nc_sid=ae9488&_nc_eui2=AeEvzYEh54gd_Vrr-fAaYDgGVkk7LnHHgx1WSTsucceDHWMn-VZjD29q8uNcdHAQcX8n39oxfA7mBgnCzvEQoN1c&_nc_ohc=Rq_a61uQdhgAX9itwD5&_nc_ht=scontent.fclj1-2.fna&oh=18bba363a260afad2a61b0d34a33c2e7&oe=61A8A510)
+![](https://scontent-otp1-1.xx.fbcdn.net/v/t1.15752-9/271532142_255081850065775_8118894607025238375_n.png?_nc_cat=103&ccb=1-5&_nc_sid=ae9488&_nc_eui2=AeF_ng8tLJ1mqN1wBc3_6zM3JsdKgXjW5pMmx0qBeNbmk038mgW1kBAB9v6AbVVE9xAN3jWPElbq3_2z5JiMUhKo&_nc_ohc=uHmshzNW2tYAX_5-Hcy&_nc_ht=scontent-otp1-1.xx&oh=03_AVIHwitGnpHaBqz85BooJBAWhe6CDNPVPn844AgsQSmmrA&oe=6207156D)
 
 
 * **VER** = Versiunea _(2 biți)_ - indică versiunea CoAP;
@@ -99,6 +109,8 @@ Pentru accesul la stiva de comunicație vom folosi modulul _socket_.
 
 Pentru demonstrarea tuturor modurilor de funcționare, aplicația noastră va dispune de o interfață grafică realizata în _Tkinter_.
 
+![](https://scontent-otp1-1.xx.fbcdn.net/v/t1.15752-9/271540583_1355621598212669_8236730023621581712_n.png?_nc_cat=111&ccb=1-5&_nc_sid=ae9488&_nc_eui2=AeGstqExoMv3GM5hpVDLjSplpYuDJygCE9Wli4MnKAIT1Qe7CxmiqLtDDlbOw3GYwRP2ld_6V1yrGVVffFV900rn&_nc_ohc=uiJYfj_o-bkAX-GgcNX&_nc_ht=scontent-otp1-1.xx&oh=03_AVIg6O8KP68xSziGt-E-X-2h22lH3dufIjUnktr7d7tIzA&oe=6205EA26)
+
 Aplicația va suporta mecanismul de comunicare atât cu, cât și fără confirmare.
 
 Medotele proiectului au implementate un număr de coduri prestabilite:
@@ -107,12 +119,18 @@ Medotele proiectului au implementate un număr de coduri prestabilite:
 * codul **0.02** - _POST_;
 * codul **0.08** – _RENAME_ – metoda propusă de noi.
 
-Aplicația va suporta următoarele operatii:
+Aplicația va suporta următoarele operații:
 
 * **ls** - listează fișierele din directorul curent;
 * **cwd** - returnează un șir care reprezintă directorul de lucru curent;
-* **newDir** - creează un director nou;
-* **newFile** - creează un fișier nou.
+* **newDir** - creează un director **nou**;
+* **newFile** - creează un fișier **nou**;
+* **chdir** - schimbă locația lucrului cu fișierele;
+* **move** - mută fișiere sau directoare. 
+* **delete ** - șterge un fișier sau director **existent**;
+* **rename ** - redenumește un fișier sau director **existent**;
+
+![](https://scontent-otp1-1.xx.fbcdn.net/v/t1.15752-9/271487056_621136255831027_1117751547827720649_n.png?_nc_cat=109&ccb=1-5&_nc_sid=ae9488&_nc_eui2=AeGMS-eHInbPh0Q_gBAC-zpmhvEpqU8BNlyG8SmpTwE2XGjjv4CkKWaSmgIEXjx_QbhCknbHcww-tIWYARntaeTt&_nc_ohc=8IMaa2DDBm8AX_Tq-ch&_nc_ht=scontent-otp1-1.xx&oh=03_AVJN4w8kqNvLMuVrLVhtkd16unLOGlKpNV6J1obXqJnodg&oe=6206A34F)
 
 Formatul mesajelor pentru cererile care vor ajunge la server va fi _JSON_ (JavaScript Object Notation = un format de reprezentare și interschimb de date între aplicații informatice). 
 
@@ -138,6 +156,12 @@ JSON este construit pe două structuri:
 
 * Un **număr** seamănă foarte mult cu un număr din C sau Java, cu excepția faptului că formatele octal și hexazecimal nu sunt folosite.
 
+Vom folosi JSON pentru mesaje. Cu ajutorul acestui format, se vor trimite cereri către server prin câmpul de _date_ din JSON, iar acesta le va prelua și le va prelucra, urmând ca mai apoi să ne trimită și el un răspuns într-o manieră similară. 
+
+Cheile pe care le includem în JSON sunt:
+* _command_: comanda propriu-zisă
+
+* _parameters_: parametrii comenzii
 
 
 

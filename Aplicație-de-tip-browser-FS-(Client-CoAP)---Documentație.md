@@ -130,7 +130,7 @@ Aplicația va suporta următoarele operații:
 * **delete ** - șterge un fișier sau director **existent**;
 * **rename ** - redenumește un fișier sau director **existent**;
 
-![](https://scontent-otp1-1.xx.fbcdn.net/v/t1.15752-9/271487056_621136255831027_1117751547827720649_n.png?_nc_cat=109&ccb=1-5&_nc_sid=ae9488&_nc_eui2=AeGMS-eHInbPh0Q_gBAC-zpmhvEpqU8BNlyG8SmpTwE2XGjjv4CkKWaSmgIEXjx_QbhCknbHcww-tIWYARntaeTt&_nc_ohc=8IMaa2DDBm8AX_Tq-ch&_nc_ht=scontent-otp1-1.xx&oh=03_AVJN4w8kqNvLMuVrLVhtkd16unLOGlKpNV6J1obXqJnodg&oe=6206A34F)
+![](https://scontent-otp1-1.xx.fbcdn.net/v/t1.15752-9/271490551_463095795323950_2343035095789354792_n.png?_nc_cat=108&ccb=1-5&_nc_sid=ae9488&_nc_eui2=AeGChsiU4vRsA8WEpAbFggloZ9e3dO8bUCln17d07xtQKQIYdm2sG3hvs5MU55jd5EtvE96ZNiCBYcJQt43dTUAH&_nc_ohc=jsgQsv_hqLsAX8yqpzc&_nc_ht=scontent-otp1-1.xx&oh=03_AVJ_DBg2t-Bt9V-t1K8yyZXahmp8T3TGTL2B8mQTyECleA&oe=62051120)
 
 Formatul mesajelor pentru cererile care vor ajunge la server va fi _JSON_ (JavaScript Object Notation = un format de reprezentare și interschimb de date între aplicații informatice). 
 
